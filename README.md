@@ -8,7 +8,17 @@ Is repo me upstream Kaggle notebook (`unlockbulk/pi-h3-video-audio-in-2-to-4-ste
 by AIQUEST) ka **one-click auto version** hai: **ek cell, Run All** → khud setup,
 khud weights download, khud video generate, aur Gradio + Cloudflare UI bhi chaloo.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/phadmahadev-ops/pi-h3-one-click/blob/main/Colab_OneClick.ipynb)
+## 🚀 ONE-CLICK LINKS (ekdam best output)
+
+| Platform | Button | Kya milega |
+|---|---|---|
+| **Google Colab** | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/phadmahadev-ops/pi-h3-one-click/blob/main/Colab_OneClick.ipynb) | `Colab_OneClick.ipynb`, default **quality** profile, output Drive me |
+| **Kaggle** (GPU T4 × 2) | [![Open in Kaggle](https://img.shields.io/badge/Kaggle-1%20click-20BEFF?logo=kaggle&style=for-the-badge)](https://www.kaggle.com/kernels/welcome?src=https://raw.githubusercontent.com/phadmahadev-ops/pi-h3-one-click/main/Kaggle_OneClick_Quality.ipynb) | `Kaggle_OneClick_Quality.ipynb` — 768p + VAE + FP16 |
+
+> **Kaggle button na khule** (Kaggle kabhi-kabhi login/anti-bot block karta hai) to:
+> [quality notebook ka raw URL](https://raw.githubusercontent.com/phadmahadev-ops/pi-h3-one-click/main/Kaggle_OneClick_Quality.ipynb)
+> kholo → Kaggle → **New Notebook → Import Notebook → GitHub** → ye URL paste karo → **Run All**.
+> Tez version chahiye to raw URL me `Kaggle_OneClick_Quality` ki jagah `Kaggle_OneClick` likho.
 
 ## 🚀 Quick start
 
