@@ -1,0 +1,13 @@
+{
+  "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a gentle push-in on a friendly presenter facing the camera, natural relaxed movements, soft indoor light, same face and same clothing in every frame, no cuts. A clear natural voice says: <d>[English] Hello everyone, welcome to my channel.</d>\n\noverall_soundscape: quiet room tone, very faint ambient hum.\n\nnon_diegetic_music: none.",
+  "first_image_url": "",
+  "resolution": "480p (0.4 MP) ⚡ fastest",
+  "aspect": "16:9",
+  "duration": "5.2 s · 124 frames",
+  "steps_label": "⚡ 2 steps (fastest)",
+  "attention": "Fast (Kitchen INT8)",
+  "seeds": [
+    123456789
+  ],
+  "output_dir": "/kaggle/working/output"
+}

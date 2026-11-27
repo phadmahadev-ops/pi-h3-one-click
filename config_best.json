@@ -1,0 +1,14 @@
+{
+  "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, locked-off eye-level medium close-up of the same person from the reference first frame. Preserve the exact face, hairstyle, skin tone, clothing and background in every frame: no face deformation, no identity drift, no morphing, no extra people, no cuts, no camera movement. Only subtle natural blinking, breathing and lip movement. A clear natural voice says, perfectly lip-synced: <d>[English] Hello everyone, welcome to my channel.</d>\n\noverall_soundscape: quiet room tone, very faint ambient hum.\n\nnon_diegetic_music: none.",
+  "first_image_url": "",
+  "resolution": "576p (0.6 MP)",
+  "aspect": "16:9",
+  "duration": "5.2 s · 124 frames",
+  "steps_label": "🎨 4 steps + VAE decoder (best quality)",
+  "attention": "Fast (Kitchen INT8)",
+  "seeds": [
+    123456789,
+    42
+  ],
+  "output_dir": "/kaggle/working/output"
+}
