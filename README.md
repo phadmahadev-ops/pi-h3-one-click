@@ -102,6 +102,7 @@ Agar kuch fail ho:
 | `Could not download first frame` | URL direct image hona chahiye (`.png/.jpg/.webp`), kisi login/page ka link nahi. |
 | `Original notebook changed: auto patch point not found` | Upstream notebook badla hai — `auto_block.txt` ka patch point update karo. |
 | `The engine stopped (killed)` | RAM kam pad gayi (~24 GB peak). Baaki cells/chat band karo aur dobara chalao. |
+| `CUDA error: an illegal memory access was encountered` (SDPA) | Pehle **Step 2 dobara run karo** (engine restart, ~4 min). Notebooks ab **math SDPA** default kar dete hain (T4 par mem-efficient kernel crash kar sakta hai) — `🛡️ Stable math SDPA enabled` line dikhegi. Tez kernel chahiye to `PIH3_SDPA_MATH=0` set karo (risky). |
 | `⚠️ Seed X failed ... continuing` | Ek seed fail hua, baaki takes ab bhi save honge; failed seed ka reason output me dikhega. |
 
 ## 🎯 Best quality vs fast
