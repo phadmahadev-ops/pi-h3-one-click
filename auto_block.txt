@@ -1,11 +1,14 @@
 sys.stdout.flush()
 # ===== AUTO MODE (injected by phadmahadev-ops/pi-h3-one-click) =====
 def _pih3_auto():
+    done, failed = [], []
     try:
         cfg = json.loads(os.environ.get("PIH3_AUTO_CONFIG", "{}"))
         seeds = cfg.get("seeds") or [cfg.get("seed", -1)]
         outdir = cfg.get("output_dir", "/kaggle/working/output")
         os.makedirs(outdir, exist_ok=True)
+        if not callable(globals().get("generate_video")):
+            raise RuntimeError("generate_video() is missing - the engine did not finish loading")
         first = None
         fp = os.environ.get("PIH3_FIRST_IMAGE", "")
         if fp and os.path.exists(fp):
@@ -14,25 +17,38 @@ def _pih3_auto():
                 print(f"🖼️ First frame / character reference: {fp}", flush=True)
             except Exception as e:
                 print(f"⚠️ Could not read first frame: {e}", flush=True)
-        for sd in seeds:
-            params = dict(
-                prompt=cfg["prompt"], first_image=first, last_image=None,
-                resolution=cfg["resolution"], aspect=cfg["aspect"],
-                duration=cfg["duration"], steps_label=cfg["steps_label"],
-                seed=int(sd), attention=cfg["attention"],
-            )
-            print(f"🎬 AUTO | seed {sd} | {cfg['steps_label']} | {cfg['resolution']} | {cfg['duration']}", flush=True)
-            path, msg = generate_video(**params)
-            print(msg, flush=True)
-            if path:
-                shutil.copy2(path, outdir)
-                print(f"💾 Auto-saved: {os.path.join(outdir, os.path.basename(path))}", flush=True)
-        print("✅ AUTO DONE - video(s) ready in " + outdir, flush=True)
+        for index, sd in enumerate(seeds, 1):
+            print(f"🎬 AUTO {index}/{len(seeds)} | seed {sd} | {cfg['steps_label']} | "
+                  f"{cfg['resolution']} | {cfg['duration']}", flush=True)
+            try:
+                params = dict(
+                    prompt=cfg["prompt"], first_image=first, last_image=None,
+                    resolution=cfg["resolution"], aspect=cfg["aspect"],
+                    duration=cfg["duration"], steps_label=cfg["steps_label"],
+                    seed=int(sd), attention=cfg["attention"],
+                )
+                path, msg = generate_video(**params)
+                print(msg, flush=True)
+                if path:
+                    shutil.copy2(path, outdir)
+                    print(f"💾 Auto-saved: {os.path.join(outdir, os.path.basename(path))}", flush=True)
+                    done.append(sd)
+                else:
+                    failed.append((sd, "engine returned no video"))
+            except Exception as seed_error:
+                # One bad seed must not throw away the other takes.
+                traceback.print_exc()
+                failed.append((sd, str(seed_error)))
+                print(f"⚠️ Seed {sd} failed: {seed_error} - continuing with the next seed", flush=True)
     except Exception as e:
         traceback.print_exc()
         print(f"❌ AUTO mode failed: {e}", flush=True)
+        return
+    print(f"✅ AUTO DONE - {len(done)}/{len(seeds)} video(s) ready in {outdir}", flush=True)
+    if failed:
+        print("⚠️ Failed seeds: " + ", ".join(f"{s} ({reason})" for s, reason in failed), flush=True)
 
-threading.Thread(target=_pih3_auto, daemon=True).start()
+threading.Thread(target=_pih3_auto, daemon=True, name="pih3-auto").start()
 while True:  # keep the Gradio + Cloudflare UI alive after automatic generation
     time.sleep(3600)
 '''
